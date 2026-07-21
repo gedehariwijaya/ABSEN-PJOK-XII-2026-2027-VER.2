@@ -1,0 +1,609 @@
+<!doctype html>
+<html lang="id">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Absensi PJOK Digital</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    html, body { height: 100%; width: 100%; }
+    
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateX(20px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes bounce {
+      0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+      40% { transform: translateY(-10px); }
+      60% { transform: translateY(-5px); }
+    }
+    .slide-in { animation: slideIn 0.5s ease-out; }
+    .bounce { animation: bounce 2s infinite; }
+    
+    .student-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px;
+      margin-bottom: 10px;
+      border-radius: 8px;
+      background: white;
+      border: 2px solid #e5e7eb;
+      transition: all 0.2s ease;
+    }
+    
+    .student-card:active { transform: scale(0.98); }
+    
+    .student-number {
+      font-weight: bold;
+      color: #6b7280;
+      min-width: 30px;
+      text-align: center;
+    }
+    
+    .student-name {
+      flex: 1;
+      margin-left: 12px;
+      font-size: 0.95rem;
+      color: #1f2937;
+    }
+    
+    .status-buttons { display: flex; gap: 6px; }
+    
+    .status-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 6px;
+      border: 2px solid #e5e7eb;
+      background: white;
+      cursor: pointer;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+      font-weight: bold;
+    }
+    
+    .status-btn:hover { transform: scale(1.1); }
+    .status-btn.active { transform: scale(1.15); }
+    
+    .status-btn.hadir { border-color: #10b981; background: #d1fae5; }
+    .status-btn.hadir.active { background: #10b981; border-color: #059669; }
+    .status-btn.alfa { border-color: #dc2626; background: #fee2e2; }
+    .status-btn.alfa.active { background: #dc2626; border-color: #991b1b; }
+    .status-btn.sakit { border-color: #f59e0b; background: #fef3c7; }
+    .status-btn.sakit.active { background: #f59e0b; border-color: #b45309; }
+    .status-btn.izin { border-color: #6366f1; background: #e0e7ff; }
+    .status-btn.izin.active { background: #6366f1; border-color: #3730a3; }
+    
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    
+    @media (max-w: 640px) {
+      .summary-grid { grid-template-columns: 1fr 1fr; }
+    }
+    
+    .summary-card {
+      padding: 10px;
+      border-radius: 8px;
+      text-align: center;
+      color: white;
+      font-size: 0.85rem;
+    }
+    
+    .summary-card-number {
+      font-size: 20px;
+      font-weight: bold;
+    }
+  </style>
+ </head>
+ <body class="bg-gradient-to-br from-blue-50 to-green-50 min-h-full font-sans" style="height: 100%;">
+  <div class="w-full h-full overflow-auto bg-gradient-to-br from-blue-50 to-green-50">
+   <div class="w-full max-w-4xl mx-auto px-4 py-6">
+    
+    <!-- Header -->
+    <div class="text-center mb-8">
+     <div class="flex justify-center items-center gap-4 mb-4">
+      <div class="text-6xl bounce">🏃‍♂️</div>
+      <h1 class="text-3xl md:text-4xl font-bold text-gray-800">ABSENSI PJOK DIGITAL</h1>
+      <div class="text-6xl bounce" style="animation-delay: 0.5s;">⚽</div>
+     </div>
+     <p class="text-xl text-gray-600 font-semibold">TAHUN PELAJARAN 2026/2027</p>
+     <p class="text-lg text-gray-700 font-semibold mt-2">GEDE HARI WIJAYA, S.Pd</p>
+     <div class="mt-4 text-lg text-gray-700" id="currentDate"></div>
+    </div>
+
+    <!-- Halaman 1: Pilih Kelas & Backup -->
+    <div id="homePage" class="slide-in">
+     <div class="bg-white rounded-xl shadow-lg p-8 border-t-4 border-blue-500">
+      <h2 class="text-2xl font-bold text-center text-gray-800 mb-8 flex items-center justify-center gap-3"><span class="text-4xl">🏫</span> Pilih Kelas <span class="text-4xl">📚</span></h2>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <button onclick="showClass('XII-1')" class="bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white p-6 rounded-xl font-bold text-xl transition-all duration-300 transform hover:scale-105 shadow-lg"><div class="text-3xl mb-2">🏃‍♂️</div> XII-1 </button>
+        <button onclick="showClass('XII-2')" class="bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white p-6 rounded-xl font-bold text-xl transition-all duration-300 transform hover:scale-105 shadow-lg"><div class="text-3xl mb-2">🏐</div> XII-2 </button>
+        <button onclick="showClass('XII-3')" class="bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white p-6 rounded-xl font-bold text-xl transition-all duration-300 transform hover:scale-105 shadow-lg"><div class="text-3xl mb-2">🏀</div> XII-3 </button>
+        <button onclick="showClass('XII-4')" class="bg-gradient-to-r from-purple-500 to-purple-600 hover:from-purple-600 hover:to-purple-700 text-white p-6 rounded-xl font-bold text-xl transition-all duration-300 transform hover:scale-105 shadow-lg"><div class="text-3xl mb-2">🏸</div> XII-4 </button>
+        <button onclick="showClass('XII-5')" class="bg-gradient-to-r from-red-500 to-red-600 hover:from-red-600 hover:to-red-700 text-white p-6 rounded-xl font-bold text-xl transition-all duration-300 transform hover:scale-105 shadow-lg"><div class="text-3xl mb-2">⚽</div> XII-5 </button>
+        <button onclick="showClass('XII-6')" class="bg-gradient-to-r from-teal-500 to-teal-600 hover:from-teal-600 hover:to-teal-700 text-white p-6 rounded-xl font-bold text-xl transition-all duration-300 transform hover:scale-105 shadow-lg"><div class="text-3xl mb-2">🏊‍♂️</div> XII-6 </button>
+        <button onclick="showClass('XII-7')" class="bg-gradient-to-r from-indigo-500 to-indigo-600 hover:from-indigo-600 hover:to-indigo-700 text-white p-6 rounded-xl font-bold text-xl transition-all duration-300 transform hover:scale-105 shadow-lg"><div class="text-3xl mb-2">🏓</div> XII-7 </button>
+      </div>
+      
+      <!-- Fitur Backup & Restore di Beranda -->
+      <div class="mt-8 pt-6 border-t-2 border-gray-100">
+       <div class="flex flex-col sm:flex-row gap-4 justify-center">
+         <button onclick="backupData()" class="flex-1 bg-gray-700 hover:bg-gray-800 text-white px-4 py-3 rounded-lg font-bold text-sm transition-all shadow flex items-center justify-center gap-2">💾 Backup Seluruh Data (Unduh File)</button>
+         <button onclick="document.getElementById('restoreInput').click()" class="flex-1 bg-gray-700 hover:bg-gray-800 text-white px-4 py-3 rounded-lg font-bold text-sm transition-all shadow flex items-center justify-center gap-2">📂 Restore Data (Pulihkan File)</button>
+         <input type="file" id="restoreInput" accept=".json" class="hidden" onchange="restoreData(event)">
+       </div>
+       <p class="text-xs text-center text-gray-500 mt-2">*Amankan data Anda dengan mendownload file backup secara berkala.</p>
+      </div>
+     </div>
+    </div>
+
+    <!-- Halaman 2: Ruang Kelas (Pusat Kendali Absen) -->
+    <div id="classPage" class="hidden slide-in">
+     <div class="bg-white rounded-xl shadow-lg p-6 border-t-4 border-green-500">
+      
+      <!-- Baris Atas: Judul Kelas, Input Tanggal, Tombol Kembali -->
+      <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-4">
+       <div class="flex flex-wrap items-center gap-3">
+         <h2 class="text-2xl font-bold text-gray-800 flex items-center gap-3"><span class="text-3xl">📋</span> <span id="currentClass" class="text-blue-600"></span></h2>
+         <input type="date" id="attendanceDateSelect" onchange="loadClassAttendance()" class="px-3 py-1.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 font-semibold text-gray-700 bg-gray-50">
+       </div>
+       <button onclick="showHome()" class="w-full sm:w-auto bg-gray-500 hover:bg-gray-600 text-white px-4 py-2 rounded-lg font-semibold transition-all shadow"> ← Kembali </button>
+      </div>
+
+      <!-- Integrasi Tombol Aksi Langsung di Dalam Kelas -->
+      <div class="grid grid-cols-2 gap-2 mb-4">
+        <button onclick="downloadExcel()" class="bg-green-600 hover:bg-green-700 text-white px-3 py-2.5 rounded-lg font-bold text-sm transition-all shadow flex items-center justify-center gap-1">🟢 Unduh Excel Hari Ini</button>
+        <button onclick="showClassStats()" class="bg-purple-600 hover:bg-purple-700 text-white px-3 py-2.5 rounded-lg font-bold text-sm transition-all shadow flex items-center justify-center gap-1">📊 Statistik Akumulasi Kelas</button>
+      </div>
+
+      <!-- Counter Ringkasan Real-Time -->
+      <div class="summary-grid">
+       <div class="summary-card" style="background: #10b981;"><div class="summary-card-number" id="presentCount">0</div>Hadir</div>
+       <div class="summary-card" style="background: #ef4444;"><div class="summary-card-number" id="alfaCount">0</div>Alfa</div>
+       <div class="summary-card" style="background: #f59e0b;"><div class="summary-card-number" id="sakitCount">0</div>Sakit</div>
+       <div class="summary-card" style="background: #6366f1;"><div class="summary-card-number" id="izinCount">0</div>Izin</div>
+      </div>
+
+      <!-- Pencarian & Fitur Set Semua Hadir -->
+      <div class="flex flex-col sm:flex-row gap-2 mb-4">
+        <input type="text" id="studentSearch" placeholder="🔍 Cari nama siswa..." class="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"> 
+        <button onclick="setAllHadir()" class="bg-green-100 text-green-700 hover:bg-green-200 border border-green-300 px-4 py-2 rounded-lg font-bold transition-all shadow-sm whitespace-nowrap">⚡ Set Semua Hadir</button>
+      </div>
+      
+      <!-- Daftar Siswa -->
+      <div id="studentsList" class="mb-6 max-h-[50vh] overflow-y-auto pr-1"></div>
+      
+      <!-- Tombol Simpan --> 
+      <button onclick="submitAttendance()" id="submitBtn" class="w-full bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-600 hover:to-red-600 text-white px-8 py-4 rounded-xl font-bold text-xl transition-all duration-300 transform hover:scale-105 shadow-lg"> <span class="text-2xl mr-2">📤</span> SIMPAN & REKAP KETIDAKHADIRAN </button>
+     </div>
+    </div>
+
+    <!-- Pop-up Modal Ringkasan Ketidakhadiran & Fitur Salin WA -->
+    <div id="submitRecapModal" class="hidden fixed inset-0 bg-black bg-opacity-60 z-50 flex items-center justify-center p-4">
+     <div class="bg-white rounded-xl shadow-2xl p-6 w-full max-w-lg slide-in">
+      <h3 class="text-xl font-bold text-gray-800 mb-2 flex items-center gap-2 text-orange-600">⚠️ REKAP SISWA TIDAK HADIR</h3>
+      <p id="submitRecapMeta" class="text-sm text-gray-600 mb-4 font-bold border-b pb-2"></p>
+      
+      <div class="space-y-4 max-h-64 overflow-y-auto mb-6 bg-gray-50 p-4 rounded-lg border border-gray-200">
+        <div>
+          <h4 class="font-bold text-red-600 flex items-center gap-1">❌ Alfa (A):</h4>
+          <ul id="recapAlfaList" class="text-gray-700 ml-2 text-sm space-y-1 mt-1"></ul>
+        </div>
+        <div>
+          <h4 class="font-bold text-amber-600 flex items-center gap-1">🤒 Sakit (S):</h4>
+          <ul id="recapSakitList" class="text-gray-700 ml-2 text-sm space-y-1 mt-1"></ul>
+        </div>
+        <div>
+          <h4 class="font-bold text-indigo-600 flex items-center gap-1">📝 Izin (I):</h4>
+          <ul id="recapIzinList" class="text-gray-700 ml-2 text-sm space-y-1 mt-1"></ul>
+        </div>
+      </div>
+      
+      <div class="flex flex-col gap-2">
+        <button onclick="copyRecapWA()" class="w-full bg-green-500 hover:bg-green-600 text-white font-bold py-3 rounded-lg shadow-md transition-all flex justify-center items-center gap-2">📋 Salin Teks Untuk WhatsApp</button>
+        <button onclick="closeSubmitRecapAndGoHome()" class="w-full bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-3 rounded-lg shadow-sm transition-all">Selesai & Kembali ke Beranda</button>
+      </div>
+     </div>
+    </div>
+
+    <!-- Pop-up Modal Statistik Akumulasi Bulanan -->
+    <div id="statsModal" class="hidden fixed inset-0 bg-black bg-opacity-60 z-50 flex items-center justify-center p-4">
+      <div class="bg-white rounded-xl shadow-2xl w-full max-w-2xl max-h-[90vh] flex flex-col slide-in">
+       <div class="px-6 py-4 border-b flex justify-between items-center bg-gray-50 rounded-t-xl">
+         <h3 class="text-xl font-bold text-gray-800 flex items-center gap-2">📈 Statistik Total Absensi Kelas <span id="statsClassLabel" class="text-blue-600"></span></h3>
+         <button onclick="document.getElementById('statsModal').classList.add('hidden')" class="text-gray-500 hover:text-red-500 font-bold text-xl">✕</button>
+       </div>
+       <div class="p-6 overflow-y-auto flex-1">
+         <p class="text-xs text-gray-600 mb-4">*Akumulasi jumlah Alfa (A), Sakit (S), dan Izin (I) siswa dari rekaman data yang tersimpan.</p>
+         <table class="w-full border-collapse text-sm">
+           <thead>
+             <tr class="bg-gray-200">
+               <th class="border px-2 py-2 text-center">No</th>
+               <th class="border px-2 py-2 text-left w-1/2">Nama Siswa</th>
+               <th class="border px-2 py-2 text-center text-red-600 font-bold">A</th>
+               <th class="border px-2 py-2 text-center text-amber-600 font-bold">S</th>
+               <th class="border px-2 py-2 text-center text-indigo-600 font-bold">I</th>
+             </tr>
+           </thead>
+           <tbody id="statsTableBody"></tbody>
+         </table>
+       </div>
+      </div>
+    </div>
+
+   </div>
+  </div>
+
+  <script>
+    let currentClassData = '';
+    let attendanceData = {};
+    let tempAbsenLists = { A: [], S: [], I: [] };
+
+    function getTodayString() {
+      const now = new Date();
+      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+    }
+
+    function loadAttendanceData() {
+      const saved = localStorage.getItem('attendanceData');
+      if (saved) {
+        try { attendanceData = JSON.parse(saved); } catch (e) { attendanceData = {}; }
+      }
+    }
+
+    function saveAttendanceData() {
+      localStorage.setItem('attendanceData', JSON.stringify(attendanceData));
+    }
+
+    // --- DATABASE SISWA ---
+    const studentData = {
+      'XII-1': [
+        'Ayu Widya Trihapsari', 'Gede Angga Septiawan', 'Gede Desta Wiadnyana Putra', 'Gede Dio Pastia', 'Gede Yoga Pratama',
+        'Gst Ngurah Agung Wahyu Adiatnya', 'Gusti Ayu Dya Sastra Swati', 'I Kadek Dwi Suandana', 'I Komang Nala Waskita', 'I Made Widiana',
+        'I Putu Cestika Astaguna', 'Kadek Dwi Amerta Guna', 'Kadek Dwita Saspina', 'Kadek Lanang Dwipayana', 'Kadek Satya Dwi Dharma',
+        'Kadek Sujendra Dharma Dwija', 'Ketut Lanang Kori Suputra', 'Komang Ana Pradnyantara', 'Komang Eriawan', 'Komang Sayu Meidita Kirana Dewi',
+        'Komang Suryan Arisna', 'Komang Widya Pradnyani', 'Luh Meila Anindia Putri', 'Luh Nindita Ara Wasita', 'Made Angesti Parwata',
+        'Ni Kadek Dian Sastra Rini', 'Ni Nyoman Kanteni Parianti', 'Ni Putu Michelle Diandra Renata', 'Nyoman Rangga Sangging Wikantara', 'Putu Odi Raditya',
+        'Putu Reysimma Dewi Ashtram', 'Putu Sayu Lia Krisna Septriani', 'Putu Sutama Putra Santika', 'Wayan Widiasa'
+      ],
+      'XII-2': [
+        'Gede Denis Wahyu Pratama', 'Gede Juni Arta', 'Gede Surya Adnyana', 'Gede Tangkas Riskhi Pratama', 'Gede Teguh Satya Wikantara',
+        'I Gede Hary Widarma Suputra', 'I Gede Sumertayasa', 'I Kadek Alit Pebrian', 'I Made Abi Triawan', 'I Putu Widiadnyana',
+        'Kadek Dwi Darma Yasa', 'Kadek Juliantara', 'Kadek Juniarti', 'Kadek Meta Prajnyi Maharani Artina', 'Kadek Restu Adnyana',
+        'Kadek Tiara Dwi Damayanti', 'Kadek Vivin Widiantari', 'Ketut Dimas Pebrian', 'Ketut Lanang Ananda Pratama', 'Ketut Novantara',
+        'Ketut Sahrani Cahaya Dewi', 'Ketut Yunita', 'Komang Anggi Cantika Dwi Damayanti', 'Komang Parta Asta Jaya', 'Komang Putra Mulyarta',
+        'Komang Warta Mana', 'Luh Sinar Darma Santi', 'Nyoman Yoga Budi Astawa', 'Putu Ayu Setyawati Dewi', 'Putu Cika Maharani',
+        'Putu Nikita Rusiana Dewi', 'Putu Vino Arya Darma', 'Wayan Mas Ayu Manik', 'Wayan Restu Cahaya'
+      ],
+      'XII-3': [
+        'Gede Bayu Sucipta', 'Gede Ngurah Rangga Aryatama', 'Gede Panji Darma Sastra Wibawa', 'Gede Vargesha Sastra Putra Barata', 'I Kadek Agastia Priandika',
+        'I Nengah Reva Adi Nugraha', 'I Nyoman Taksu Tri Datu', 'I Putu Made Sudirta', 'Kadek Ira Kristy Putri', 'Kadek Dewi Maharani Damayanti',
+        'Kadek Kevin Andriana', 'Kadek Nikken Agustria', 'Kadek Oka Agus Sanjaya', 'Kd. Risma Juliantari', 'Ketut Andika',
+        'Ketut Restiantari', 'Ketut Ryuki Jayata', 'Ketut Yudi Permana', 'Komang Jesika Dewi', 'Komang Kesya Andhita Vega Saraswati',
+        'Komang Sukma Selpiani', 'Komang Triada Pradipta Putra', 'Komang Wahyu Fajar Saputra', 'Komang Wendy Kusuma Artha', 'Luh Okta Putri',
+        'Luh Putu Dyah Sekar Jagat', 'Luh Rini Adnyani', 'Ni Putu Andiny Mayasari Dewi', 'Ni Putu Ocha Ribyka Ayumi', 'Nyoman Satria Dibia Guna',
+        'Pande Gede Putra Kusuma Yasa', 'Pande Made Adi Kusuma', 'Putu Amelia Kaylani', 'Putu Rani Widiasih', 'Wayan Wiliantari'
+      ],
+      'XII-4': [
+        'Gede Aji Brahmastra', 'Gede Arya Pahundra Jayamahe', 'Gede Dharma Arya Arta Maha Dinata', 'Gede Ganendra Maha Wira Putra', 'Gede Justin Gregorio',
+        'Gede Sipa Pratama', 'I Nengah Dwikara Putra', 'I Nyoman Satya Pringgandani Mahutama', 'I Wayan Agus Eka Bintara Putra Pertama', 'I Wayan Agus Wiranata',
+        'Kadek Aprilya Kania Dewi', 'Kadek Kartika Candra Dewi', 'Kadek Pradiptha Satya Utama', 'Kadek Pramista Talenta', 'Kadek Shaka Gani Putra',
+        'Ketut Diantini', 'Ketut Gde Bunga Shiva Dewi', 'Komang Dipa Yudi Hendrawan', 'Komang Dita', 'Komang Indra Dharma Satriawan',
+        'Komang Trisna Marthayani', 'Luh Gina Purnama Dewi', 'Luh Muliani', 'Made Dwi Andika', 'Made Randi Supraditya',
+        'Nengah Bayu Dwi Anggara', 'Ni Komang Riska Kirana Tri Wahyuni', 'Ni Made Nikita Restyana', 'Nyoman Wulan Sukma Dewi', 'Putu Gadis Olivia Destiarani',
+        'Putu Nino Cruz', 'Putu Rani Suputri', 'Sayu Kesya Teja Paramitha', 'Wayan Anggreni', 'Wayan Apriliani', 'Wayan Sukarni'
+      ],
+      'XII-5': [
+        'Gede Amertana', 'Gede Raditya', 'Gede Restu Tama', 'Gede Suryawan', 'I Putu Yoga Widiatmika Wibawa',
+        'Kadek Agus Indra Utama', 'Kadek Bayu Roy Martha', 'Kadek Inda Purnama Yanti', 'Kadek Nia Septiari', 'Kadek Yuniantari',
+        'Ketut Alia Rahmasuci', 'Ketut Bayu Sabdha Wiguna', 'Ketut Satria Wiguna', 'Ketut Suparti', 'Komang Agus Juniarta',
+        'Komang Arun Dwiki Saputra', 'Komang Purnama Juliantini', 'Komang Rista Indrayani', 'Luh Gea Afrilia', 'Luh Ika Widya Astuti',
+        'Luh Respa Eni', 'Made Galih Berata', 'Ngurah Suradipa', 'Ni Kadek Sinta Devita Yani', 'Ni Luh Restia Wati',
+        'Ni Putu Julas Bela Pertiwi', 'Nyoman Ayu Juli Yanti', 'Nyoman Mila Yanti', 'Nyoman Supriana', 'Putu Ayu Meta Diniarti',
+        'Putu Ayu Novia Wulandari', 'Putu Pande Eka Widiadnyana', 'Wayan Dicka', 'Wayan Dicky', 'Wayan Kesya Darmayanti'
+      ],
+      'XII-6': [
+        'Gede Agus Pratama', 'Gede Andre Sastrawan', 'Gede Krisna', 'Gede Sanjaya', 'Gede Sumarse',
+        'Gede Tangkas Awidiya Kusuma Wardana', 'Gede Yoga Purnawirawan', 'I Gede Hendra Eka Saputra', 'I Gusti Ayu Prema Pradnya Maheswari', 'I Made Rivandra Redita Putra',
+        'Kadek Kirania Putri', 'Kadek Sarnita Sari', 'Kadek Seviani', 'Kadek Zena Duwiantari', 'Ketut Riko Zeriko Aditya',
+        'Komang Bayu Aditya', 'Komang Cinta Dewi', 'Komang Devi Sugian Tariani', 'Komang Gede Atur Aryawan', 'Komang Krisna Triguna Saputra',
+        'Komang Messy Artania', 'Komang Septiana', 'Komang Tri Maulana', 'Komang Wendi Sanjaya', 'Luh Dia Ayu Suari',
+        'Luh Sanchika Maharani', 'Luh Seliani', 'Ni Kadek Ayu Purnama Ratna Dewi', 'Ni Kadek Dian Sutra Eni', 'Ni Ketut Sri Apriliani',
+        'Ni Luh Devi Maharani', 'Putu Ayu Aurelia Noviyanti', 'Putu Dikayana Ananta Putra', 'Putu Linda Putri Panesa', 'Putu Nuno Damarlo', 'Wayan Purnama Dewi'
+      ],
+      'XII-7': [
+        'Farel Prastyo', 'Dayu Komang Irma Damayanti', 'Gede Bayu Sumber Dana', 'Gede Eka Darma Putra', 'Gede Sujaya',
+        'I Gede Oka Surya Darma', 'I Gede Sandiarta', 'I Gede Sumardiasa', 'I Ketut Alit Sujana', 'Kadek Ari Valentino',
+        'Kadek Diah Yunita', 'Kadek Krisna Adi W.', 'Kadek Kristian Adiananta', 'Kadek Messina Anggareksa', 'Kadek Yogi Dwipayana',
+        'Kadek Yudi', 'Ketut Agus Pandi Harta', 'Ketut Agus Sudiarta', 'Ketut Pradnya Utami Dewi', 'Komang Angga Martha Jaya',
+        'Komang Ariawan', 'Komang Aril Adi Putra', 'Komang Ayu Ratna Damayanti', 'Komang Dendy Vellyana', 'Komang Desta Adi Putra',
+        'Komang Jayadi', 'Luh Milka Aulia Putri', 'Luh Utami Satyawati', 'Made Ananta Jaya Putra', 'Made Diah Maharani',
+        'Ni Luh Eka Ariyatni', 'Ni Luh Gede Cyntia Purwani Swari', 'Ni Putu Dezzi Velisyana Anta Korhi', 'Ni Putu Novita Dewi', 'Ni Putu Resta Ana Virgiana', 'Putu Adinda Kesya Larasati'
+      ]
+    };
+
+    const statusOptions = [
+      { code: 'H', className: 'hadir', emoji: '✅' },
+      { code: 'A', className: 'alfa', emoji: '❌' },
+      { code: 'S', className: 'sakit', emoji: '🤒' },
+      { code: 'I', className: 'izin', emoji: '📝' }
+    ];
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadAttendanceData();
+      const now = new Date();
+      document.getElementById('currentDate').textContent = now.toLocaleDateString('id-ID', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+      document.getElementById('studentSearch').addEventListener('input', () => renderStudentCards(studentData[currentClassData] || []));
+    });
+
+    function showHome() {
+      document.getElementById('classPage').classList.add('hidden');
+      document.getElementById('homePage').classList.remove('hidden');
+    }
+
+    function showClass(className) {
+      currentClassData = className;
+      document.getElementById('homePage').classList.add('hidden');
+      document.getElementById('classPage').classList.remove('hidden');
+      document.getElementById('currentClass').textContent = className;
+      
+      const dateSelect = document.getElementById('attendanceDateSelect');
+      if (!dateSelect.value) dateSelect.value = getTodayString();
+      
+      loadClassAttendance();
+    }
+
+    function loadClassAttendance() {
+      const selectedDate = document.getElementById('attendanceDateSelect').value;
+      if (!selectedDate) return;
+
+      if (!attendanceData[selectedDate]) attendanceData[selectedDate] = {};
+      if (!attendanceData[selectedDate][currentClassData]) attendanceData[selectedDate][currentClassData] = {};
+
+      const students = studentData[currentClassData] || [];
+      students.forEach(student => {
+        if (!attendanceData[selectedDate][currentClassData][student]) {
+          attendanceData[selectedDate][currentClassData][student] = 'H';
+        }
+      });
+
+      document.getElementById('studentSearch').value = '';
+      renderStudentCards(students);
+      updateAttendanceCounts();
+    }
+
+    function setAllHadir() {
+      const selectedDate = document.getElementById('attendanceDateSelect').value;
+      const students = studentData[currentClassData] || [];
+      
+      students.forEach(student => { attendanceData[selectedDate][currentClassData][student] = 'H'; });
+      saveAttendanceData();
+      renderStudentCards(students);
+      updateAttendanceCounts();
+      showNotification('⚡ Semua siswa disetel Hadir!', 'success');
+    }
+
+    function renderStudentCards(students) {
+      const listDiv = document.getElementById('studentsList');
+      const searchTerm = document.getElementById('studentSearch').value.toLowerCase();
+      const selectedDate = document.getElementById('attendanceDateSelect').value;
+      
+      listDiv.innerHTML = '';
+      
+      students.forEach((student, index) => {
+        if (searchTerm && !student.toLowerCase().includes(searchTerm)) return;
+        
+        const status = attendanceData[selectedDate]?.[currentClassData]?.[student] || 'H';
+        const card = document.createElement('div');
+        card.className = 'student-card';
+        
+        card.innerHTML = `
+          <div class="student-number">${index + 1}</div>
+          <div class="student-name">${student}</div>
+          <div class="status-buttons"></div>
+        `;
+        
+        const btnContainer = card.querySelector('.status-buttons');
+        statusOptions.forEach(opt => {
+          const btn = document.createElement('button');
+          btn.className = `status-btn ${opt.className} ${status === opt.code ? 'active' : ''}`;
+          btn.textContent = opt.emoji;
+          btn.onclick = () => {
+            attendanceData[selectedDate][currentClassData][student] = opt.code;
+            saveAttendanceData();
+            renderStudentCards(students);
+            updateAttendanceCounts();
+          };
+          btnContainer.appendChild(btn);
+        });
+        
+        listDiv.appendChild(card);
+      });
+    }
+
+    function updateAttendanceCounts() {
+      const selectedDate = document.getElementById('attendanceDateSelect').value;
+      const students = studentData[currentClassData] || [];
+      let counts = { H: 0, A: 0, S: 0, I: 0 };
+      
+      students.forEach(s => { counts[attendanceData[selectedDate]?.[currentClassData]?.[s] || 'H']++; });
+      
+      document.getElementById('presentCount').textContent = counts.H;
+      document.getElementById('alfaCount').textContent = counts.A;
+      document.getElementById('sakitCount').textContent = counts.S;
+      document.getElementById('izinCount').textContent = counts.I;
+    }
+
+    function submitAttendance() {
+      const selectedDate = document.getElementById('attendanceDateSelect').value;
+      const students = studentData[currentClassData] || [];
+      const classData = attendanceData[selectedDate]?.[currentClassData] || {};
+      
+      tempAbsenLists = { A: [], S: [], I: [] };
+      students.forEach((student, index) => {
+        const status = classData[student] || 'H';
+        if (status !== 'H') tempAbsenLists[status].push({ noAbsen: index + 1, nama: student });
+      });
+      
+      saveAttendanceData();
+      
+      const tglFormatted = new Date(selectedDate).toLocaleDateString('id-ID', {day: 'numeric', month: 'long', year: 'numeric'});
+      document.getElementById('submitRecapMeta').textContent = `Kelas: ${currentClassData} | Tanggal: ${tglFormatted}`;
+      
+      const makeHTML = (arr) => {
+        if (!arr.length) return '<li class="text-gray-400 italic list-none">- Nihil -</li>';
+        return arr.map(s => `<li><span class="font-bold text-gray-500">${s.noAbsen}.</span> ${s.nama}</li>`).join('');
+      };
+
+      document.getElementById('recapAlfaList').innerHTML = makeHTML(tempAbsenLists.A);
+      document.getElementById('recapSakitList').innerHTML = makeHTML(tempAbsenLists.S);
+      document.getElementById('recapIzinList').innerHTML = makeHTML(tempAbsenLists.I);
+      
+      document.getElementById('submitRecapModal').classList.remove('hidden');
+    }
+
+    function copyRecapWA() {
+      const selectedDate = document.getElementById('attendanceDateSelect').value;
+      const tglFormatted = new Date(selectedDate).toLocaleDateString('id-ID', {day: 'numeric', month: 'long', year: 'numeric'});
+      
+      let txt = `*REKAP ABSENSI PJOK - ${currentClassData}*\nTanggal: ${tglFormatted}\n\n`;
+      const addSec = (title, arr) => {
+        txt += `${title}\n`;
+        if (!arr.length) txt += `- Nihil\n`;
+        else arr.forEach(s => txt += `- ${s.noAbsen}. ${s.nama}\n`);
+        txt += '\n';
+      };
+
+      addSec('❌ *Alfa (A):*', tempAbsenLists.A);
+      addSec('🤒 *Sakit (S):*', tempAbsenLists.S);
+      addSec('📝 *Izin (I):*', tempAbsenLists.I);
+      txt += `_Sistem Absensi PJOK Digital_`;
+
+      navigator.clipboard.writeText(txt).then(() => showNotification('📋 Teks disalin ke papan klip!', 'success'))
+      .catch(() => showNotification('Gagal menyalin teks.', 'error'));
+    }
+
+    function closeSubmitRecapAndGoHome() {
+      document.getElementById('submitRecapModal').classList.add('hidden');
+      showHome();
+    }
+
+    function showClassStats() {
+      document.getElementById('statsClassLabel').textContent = currentClassData;
+      const students = studentData[currentClassData] || [];
+      let stats = {};
+      
+      students.forEach(s => stats[s] = { A: 0, S: 0, I: 0 });
+
+      for (let dKey in attendanceData) {
+        if (attendanceData[dKey][currentClassData]) {
+          const cData = attendanceData[dKey][currentClassData];
+          students.forEach(s => {
+            if (cData[s] && cData[s] !== 'H') stats[s][cData[s]]++;
+          });
+        }
+      }
+
+      const tbody = document.getElementById('statsTableBody');
+      tbody.innerHTML = '';
+      
+      students.forEach((student, idx) => {
+        const row = document.createElement('tr');
+        row.className = (stats[student].A >= 3) ? 'bg-red-50' : 'hover:bg-gray-50';
+        row.innerHTML = `
+          <td class="border px-2 py-2 text-center text-gray-500 font-bold">${idx + 1}</td>
+          <td class="border px-2 py-2 font-medium">${student} ${stats[student].A >= 3 ? '<span class="text-[10px] bg-red-500 text-white px-1 rounded font-bold">>=3 ALFA</span>' : ''}</td>
+          <td class="border px-2 py-2 text-center font-bold text-red-600">${stats[student].A}</td>
+          <td class="border px-2 py-2 text-center font-bold text-amber-600">${stats[student].S}</td>
+          <td class="border px-2 py-2 text-center font-bold text-indigo-600">${stats[student].I}</td>
+        `;
+        tbody.appendChild(row);
+      });
+
+      document.getElementById('statsModal').classList.remove('hidden');
+    }
+
+    function downloadExcel() {
+      const selectedDate = document.getElementById('attendanceDateSelect').value;
+      const classData = attendanceData[selectedDate]?.[currentClassData] || {};
+      
+      if (Object.keys(classData).length === 0) {
+        showNotification('Belum ada data absensi hari ini untuk diunduh!', 'error');
+        return;
+      }
+      
+      const students = studentData[currentClassData] || [];
+      const statusMap = { 'H': 'Hadir', 'A': 'Alfa', 'S': 'Sakit', 'I': 'Izin' };
+      
+      let csv = 'data:text/csv;charset=utf-8,\uFEFF';
+      csv += `REKAP ABSENSI PJOK KELAS ${currentClassData}\n`;
+      csv += `Tanggal: ${new Date(selectedDate).toLocaleDateString('id-ID')}\n\n`;
+      csv += 'No,Nama Siswa,Kehadiran\n';
+      
+      students.forEach((s, i) => {
+        csv += `${i + 1},"${s.replace(/"/g, '""')}",${statusMap[classData[s] || 'H']}\n`;
+      });
+      
+      const link = document.createElement('a');
+      link.href = encodeURI(csv);
+      link.download = `Absen_${currentClassData}_${selectedDate}.csv`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      showNotification('🟢 File Excel (.csv) berhasil diunduh!', 'success');
+    }
+
+    function backupData() {
+      const blob = new Blob([JSON.stringify(attendanceData)], { type: "application/json" });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = `Backup_Absensi_PJOK_${getTodayString()}.json`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      showNotification('💾 File Cadangan Berhasil Diunduh!', 'success');
+    }
+
+    function restoreData(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const imported = JSON.parse(e.target.result);
+          if (typeof imported === 'object' && imported !== null) {
+            attendanceData = imported;
+            saveAttendanceData();
+            showNotification('📂 Data berhasil dipulihkan! Memuat ulang...', 'success');
+            setTimeout(() => location.reload(), 1500);
+          } else {
+            showNotification('Format cadangan keliru!', 'error');
+          }
+        } catch (err) { showNotification('Gagal membaca file cadangan.', 'error'); }
+      };
+      reader.readAsText(file);
+      event.target.value = ''; 
+    }
+
+    function showNotification(msg, type) {
+      const old = document.getElementById('notification');
+      if (old) old.remove();
+      const n = document.createElement('div');
+      n.id = 'notification';
+      n.className = `fixed top-4 right-4 px-6 py-3 rounded-lg font-semibold text-white z-50 transform transition-all duration-300 translate-x-full shadow-lg ${type==='success'?'bg-green-600':'bg-red-600'}`;
+      n.textContent = msg;
+      document.body.appendChild(n);
+      setTimeout(() => n.classList.remove('translate-x-full'), 50);
+      setTimeout(() => { n.classList.add('translate-x-full'); setTimeout(() => n.remove(), 300); }, 2500);
+    }
+  </script>
+ </body>
+</html>
